@@ -1,0 +1,13 @@
+@Utulek.Api_HostAddress = http://localhost:5107
+
+GET {{Utulek.Api_HostAddress}}/api/animals
+
+###
+
+@id=2
+GET {{Utulek.Api_HostAddress}}/api/animals/{{id}}
+
+###
+
+@id=4
+GET {{Utulek.Api_HostAddress}}/api/animals/{{id}}
