@@ -1,0 +1,40 @@
+﻿using Utulek.Api.Entities;
+
+namespace Utulek.Api.Repositories
+{
+    public class InMemoryAnimalRepository : IAnimalRepository
+    {
+        private readonly List<Animal> _animals = new List<Animal>
+        {
+            new Animal { Id = 1, Name = "Micka", Species = "cat", EstimatedAge = 1, IntakeDate = "2026/09/01" },
+            new Animal { Id = 2, Name = "Rex", Species = "dog", EstimatedAge = 3, IntakeDate = "2026/10/14" },
+            new Animal { Id = 3, Name = "Kocour", Species = "cat", EstimatedAge = 2, IntakeDate = "2026/11/03" }
+        };
+
+        public Task<List<Animal>> GetAllAsync()
+        {
+            return Task.FromResult(_animals);
+        }
+
+        public Task<Animal?> GetByIdAsync(int id)
+        {
+            Console.WriteLine("ok the id for that fuckin animal should be " + id);
+            foreach (Animal animal in _animals)
+            {
+                if (animal.Id == id)
+                {
+                    Console.WriteLine("found that fuckin animal");
+                    return Task.FromResult(animal);
+                }
+            }
+
+            Console.WriteLine("found no fuckin animal");
+            return null;
+        }
+
+        public InMemoryAnimalRepository()
+        {
+            Console.WriteLine("InMemoryAnimalRepository created");
+        }
+    }
+}

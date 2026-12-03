@@ -1,0 +1,31 @@
+﻿using Utulek.Api.Entities;
+using Utulek.Api.Repositories;
+
+namespace Utulek.Api.Services
+{
+    public class AnimalService
+    {
+        private readonly IAnimalRepository _repository;
+
+        public AnimalService(IAnimalRepository repository)
+        {
+            _repository = repository;
+            Console.WriteLine("AnimalService created");
+        }
+
+        public async Task<List<Animal>> GetAllAsync()
+        {
+            return await _repository.GetAllAsync();
+        }
+
+        public async Task<Animal?> GetByIdAsync(int id)
+        {
+            if (id <= 0)
+            {
+                return null;
+            }
+
+            return await _repository.GetByIdAsync(id);
+        }
+    }
+}

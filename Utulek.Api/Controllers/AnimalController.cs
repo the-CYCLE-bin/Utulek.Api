@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Utulek.Api.Entities;
+using Utulek.Api.Services;
 
 namespace Utulek.Api.Controllers
 {
@@ -7,32 +8,31 @@ namespace Utulek.Api.Controllers
     [Route("api/animals")]
     public class AnimalController : ControllerBase
     {
-        private static readonly List<Animal> _animals = new List<Animal>
+        private readonly AnimalService _service;
+
+        public AnimalController(AnimalService service)
         {
-            new Animal { Id = 1, Name = "Micka", Species = "cat", EstimatedAge = 1, IntakeDate = "2026/09/01" },
-            new Animal { Id = 2, Name = "Rex", Species = "dog", EstimatedAge = 3, IntakeDate = "2026/10/14" },
-            new Animal { Id = 3, Name = "Kocour", Species = "cat", EstimatedAge = 2, IntakeDate = "2026/11/03" }
-        };
+            _service = service;
+        }
 
         [HttpGet]
         public async Task<ActionResult<List<Animal>>> GetAll()
         {
-            List<Animal> animals = _animals;
-            return Ok(_animals);
+            List<Animal> animals = await _service.GetAllAsync();
+            return Ok(animals);
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<Animal>> GetById(int id)
         {
-            foreach (Animal animal in _animals)
+            Animal? animal = await _service.GetByIdAsync(id);
+
+            if (animal is null)
             {
-                if (animal.Id == id)
-                {
-                    return Ok(animal);
-                }
+                return NotFound();
             }
 
-            return NotFound();
+            return Ok(animal);
         }
     }
 }
