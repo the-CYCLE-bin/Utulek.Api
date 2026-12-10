@@ -41,6 +41,11 @@ namespace Utulek.Api.Services
 
         public async Task<Animal> CreateAsync(CreateAnimalDto dto)
         {
+            if (!dto.IntakeDate.Contains("-"))
+            {
+                throw new ArgumentException("Datumovy format musi obsahovat -");
+            }
+
             Animal animal = new Animal
             {
                 Name = dto.Name,

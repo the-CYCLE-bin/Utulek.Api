@@ -52,8 +52,15 @@ namespace Utulek.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Animal>> Create(CreateAnimalDto dto)
         {
-            Animal created = await _service.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            try
+            {
+                Animal created = await _service.CreateAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (ArgumentException exception)
+            {
+                return BadRequest(exception.Message);
+            }
         }
     }
 }
