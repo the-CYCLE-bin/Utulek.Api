@@ -1,4 +1,5 @@
-﻿using Utulek.Api.Entities;
+﻿using Utulek.Api.Dtos;
+using Utulek.Api.Entities;
 using Utulek.Api.Repositories;
 
 namespace Utulek.Api.Services
@@ -38,8 +39,16 @@ namespace Utulek.Api.Services
             return await _repository.DeleteAsync(id);
         }
 
-        public async Task<Animal> CreateAsync(Animal animal)
+        public async Task<Animal> CreateAsync(CreateAnimalDto dto)
         {
+            Animal animal = new Animal
+            {
+                Name = dto.Name,
+                Species = dto.Species,
+                EstimatedAge = dto.EstimatedAge,
+                IntakeDate = dto.IntakeDate
+            };
+
             return await _repository.AddAsync(animal);
         }
     }

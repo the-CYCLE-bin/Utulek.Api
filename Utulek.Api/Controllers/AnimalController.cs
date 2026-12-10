@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Utulek.Api.Dtos;
 using Utulek.Api.Entities;
 using Utulek.Api.Services;
 
@@ -49,9 +50,9 @@ namespace Utulek.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Animal>> Create(Animal animal)
+        public async Task<ActionResult<Animal>> Create(CreateAnimalDto dto)
         {
-            Animal created = await _service.CreateAsync(animal);
+            Animal created = await _service.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
     }
