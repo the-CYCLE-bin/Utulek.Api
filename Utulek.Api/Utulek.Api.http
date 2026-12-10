@@ -11,3 +11,27 @@ GET {{Utulek.Api_HostAddress}}/api/animals/{{id}}
 
 @id=4
 GET {{Utulek.Api_HostAddress}}/api/animals/{{id}}
+
+### Smazani existujiciho
+DELETE {{Utulek.Api_HostAddress}}/api/animals/1
+
+### Smazani neexistujiciho
+DELETE {{Utulek.Api_HostAddress}}/api/animals/99
+
+### Pridani platneho
+POST {{Utulek.Api_HostAddress}}/api/animals
+Content-Type: application/json
+
+{ "name": "Rexina", "species": "dog", "estimatedAge": 3, "intakeDate": "2026-03-04" }
+
+### Pridani s neplatym datovym formatem
+POST {{Utulek.Api_HostAddress}}/api/animals
+Content-Type: application/json
+
+{ "name": "Rexina", "species": "dog", "estimatedAge": 3, "intakeDate": "askfkfkffk" }
+
+### Uprava existujiciho
+PUT {{Utulek.Api_HostAddress}}/api/animals/2
+Content-Type: application/json
+
+{ "name": "Kevin", "species": "lizard", "estimatedAge": 5, "intakeDate": "2026-01-01" }
