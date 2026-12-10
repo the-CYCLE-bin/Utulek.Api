@@ -37,5 +37,10 @@ namespace Utulek.Api.Services
 
             return await _repository.DeleteAsync(id);
         }
+
+        public async Task<Animal> CreateAsync(Animal animal)
+        {
+            return await _repository.AddAsync(animal);
+        }
     }
 }

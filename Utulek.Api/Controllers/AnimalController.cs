@@ -47,5 +47,12 @@ namespace Utulek.Api.Controllers
 
             return NoContent(); // povedlo se (204)
         }
+
+        [HttpPost]
+        public async Task<ActionResult<Animal>> Create(Animal animal)
+        {
+            Animal created = await _service.CreateAsync(animal);
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        }
     }
 }

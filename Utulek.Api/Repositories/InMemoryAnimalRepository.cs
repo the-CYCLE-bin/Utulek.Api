@@ -55,6 +55,24 @@ namespace Utulek.Api.Repositories
             return Task.FromResult(true);
         }
 
+        public Task<Animal> AddAsync(Animal animal)
+        {
+            int maxId = 0;
+
+            foreach (Animal _animal in _animals)
+            {
+                if (_animal.Id > maxId)
+                {
+                    maxId = _animal.Id;
+                }
+            }
+
+            animal.Id = maxId + 1;
+            _animals.Add(animal);
+
+            return Task.FromResult(animal);
+        }
+
         public InMemoryAnimalRepository()
         {
             Console.WriteLine("InMemoryAnimalRepository created");
