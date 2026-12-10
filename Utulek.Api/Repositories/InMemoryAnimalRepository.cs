@@ -73,6 +73,32 @@ namespace Utulek.Api.Repositories
             return Task.FromResult(animal);
         }
 
+        public Task<Animal?> UpdateAsync(int id, Animal animal)
+        {
+            Animal? existing = null;
+
+            foreach (Animal _animal in _animals)
+            {
+                if (_animal.Id == id)
+                {
+                    existing = _animal;
+                    break;
+                }
+            }
+
+            if (existing is null)
+            {
+                return Task.FromResult<Animal?>(null);
+            }
+
+            existing.Name = animal.Name;
+            existing.Species = animal.Species;
+            existing.EstimatedAge = animal.EstimatedAge;
+            existing.IntakeDate = animal.IntakeDate;
+
+            return Task.FromResult<Animal?>(existing);
+        }
+
         public InMemoryAnimalRepository()
         {
             Console.WriteLine("InMemoryAnimalRepository created");

@@ -56,5 +56,23 @@ namespace Utulek.Api.Services
 
             return await _repository.AddAsync(animal);
         }
+
+        public async Task<Animal?> UpdateAsync(int id, UpdateAnimalDto dto)
+        {
+            if (!dto.IntakeDate.Contains("-"))
+            {
+                throw new ArgumentException("Datumovy format musi obsahovat -");
+            }
+
+            Animal animal = new Animal
+            {
+                Name = dto.Name,
+                Species = dto.Species,
+                EstimatedAge = dto.EstimatedAge,
+                IntakeDate = dto.IntakeDate
+            };
+
+            return await _repository.UpdateAsync(id, animal);
+        }
     }
 }

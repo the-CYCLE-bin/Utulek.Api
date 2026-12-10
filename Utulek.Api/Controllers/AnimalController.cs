@@ -62,5 +62,25 @@ namespace Utulek.Api.Controllers
                 return BadRequest(exception.Message);
             }
         }
+
+        [HttpPut("id")]
+        public async Task<ActionResult<Animal>> Update(int id, UpdateAnimalDto dto)
+        {
+            try
+            {
+                Animal? updated = await _service.UpdateAsync(id, dto);
+
+                if (updated is null)
+                {
+                    return NotFound();
+                }
+
+                return Ok(updated);
+            }
+            catch (ArgumentException exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
