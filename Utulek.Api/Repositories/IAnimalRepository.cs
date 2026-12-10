@@ -6,5 +6,6 @@ namespace Utulek.Api.Repositories
     {
         Task<List<Animal>> GetAllAsync();
         Task<Animal?> GetByIdAsync(int id);
+        Task<bool> DeleteAsync(int id);
     }
 }

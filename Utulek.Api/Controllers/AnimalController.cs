@@ -34,5 +34,18 @@ namespace Utulek.Api.Controllers
 
             return Ok(animal);
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            bool deleted = await _service.DeleteAsync(id);
+
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent(); // povedlo se (204)
+        }
     }
 }

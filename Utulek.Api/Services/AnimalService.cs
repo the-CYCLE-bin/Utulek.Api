@@ -27,5 +27,15 @@ namespace Utulek.Api.Services
 
             return await _repository.GetByIdAsync(id);
         }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            if (id <= 0)
+            {
+                return false;
+            }
+
+            return await _repository.DeleteAsync(id);
+        }
     }
 }

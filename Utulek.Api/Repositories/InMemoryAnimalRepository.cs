@@ -32,6 +32,29 @@ namespace Utulek.Api.Repositories
             return null;
         }
 
+        public Task<bool> DeleteAsync(int id)
+        {
+            Animal? found = null;
+
+            foreach (Animal animal in _animals)
+            {
+                if (animal.Id == id)
+                {
+                    found = animal;
+                    break;
+                }
+            }
+
+            if (found is null)
+            {
+                return Task.FromResult(false);
+            }
+
+            _animals.Remove(found);
+
+            return Task.FromResult(true);
+        }
+
         public InMemoryAnimalRepository()
         {
             Console.WriteLine("InMemoryAnimalRepository created");
